@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title> CSS </title>
+    <style>
+        body {
+            background-color: #f0f2f5;
+            font-family: sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        .card {
+            width: 300px;
+            background-color: #ffffff;
+            border-radius: 20px; 
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1); 
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .card-img {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        .card-info {
+            padding: 20px;
+            text-align: center;
+            width: 100%;
+            box-sizing: border-box;
+        }
+
+        .card-info h3 {
+            margin: 0 0 10px 0;
+            color: #333;
+        }
+
+        .card-info p {
+            color: #666;
+            font-size: 14px;
+        }
+        button {
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover{
+            background-color: #27ae60;
+            transform: scale(1.05);
+            transition: all 0.3s;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="card">
+        <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTXgcEjFi6gsr_AHB7jdJvnYcm2rVHaaPAMLzfG2N2tpVsFJyM656e6_WheleF4Rv6lKj3JOeuzCt--Ty4h3K-XWdRv10RyiGrxpO0WcRQb&s=10"
+        
+        <div class="card-info">
+            <h3>Assassin's Creed</h3>
+            <p>السعر: 60$</p>
+            <button>اشتري الآن</button>
+        </div>
+    </div>
+
+</body>
+</html>

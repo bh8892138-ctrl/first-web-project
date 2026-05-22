@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>معرض أعمالي | بسنت - مطورة واجهات الويب</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* إعدادات المتصفح العامة العصرية */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #0b0f19; /* لون غامق عميق وعصري */
+            color: #f1f5f9;
+            line-height: 1.6;
+        }
+
+        /* 1. شريط التنقل الاحترافي - Navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: rgba(15, 23, 42, 0.8);
+            backdrop-filter: blur(12px); /* تأثير الزجاج الضبابي الفخم */
+            -webkit-backdrop-filter: blur(12px);
+            padding: 20px 8%;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: #38bdf8;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #94a3b8;
+            font-weight: 600;
+            font-size: 15px;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #38bdf8;
+        }
+
+        /* 2. القسم الرئيسي - Hero Section (ممركز واحترافي بدون صورة) */
+        .hero {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 85vh;
+            padding: 40px 20px;
+            text-align: center;
+            background: radial-gradient(circle at center, rgba(56, 189, 248, 0.08) 0%, transparent 70%);
+        }
+
+        .hero-content {
+            max-width: 750px;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            background-color: rgba(56, 189, 248, 0.1);
+            color: #38bdf8;
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 25px;
+            border: 1px solid rgba(56, 189, 248, 0.2);
+        }
+
+        .hero-content h1 {
+            font-size: 46px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: #94a3b8;
+            margin-bottom: 35px;
+            font-weight: 400;
+        }
+
+        /* الأزرار الاحترافية */
+        .social-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 28px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .btn-linkedin {
+            background-color: #0077b5;
+            color: #ffffff;
+        }
+
+        .btn-linkedin:hover {
+            background-color: #005987;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 119, 181, 0.3);
+        }
+
+        .btn-github {
+            background-color: #24292e;
+            color: #ffffff;
+            border: 1px solid #444c56;
+        }
+
+        .btn-github:hover {
+            background-color: #1c1f23;
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+        }
+
+        /* عناوين الأقسام المشتركة */
+        .section-title {
+            text-align: center;
+            font-size: 30px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 50px;
+        }
+
+        .section-title span {
+            color: #38bdf8;
+        }
+
+        /* 3. قسم المهارات - Skills Section */
+        .skills {
+            padding: 100px 8%;
+            background-color: #0f172a;
+        }
+
+        .skills-container {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .skill-card {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background-color: #1e293b;
+            padding: 14px 28px;
+            border-radius: 10px;
+            font-weight: 600;
+            font-size: 15px;
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: all 0.3s ease;
+        }
+
+        .skill-card i {
+            font-size: 18px;
+            color: #38bdf8;
+        }
+
+        .skill-card:hover {
+            border-color: #38bdf8;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 20px rgba(56, 189, 248, 0.1);
+        }
+
+        /* 4. قسم المشاريع - Projects Section */
+        .projects {
+            padding: 100px 8%;
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .projects-container {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .project-card {
+            background-color: #0f172a;
+            border-radius: 12px;
+            overflow: hidden;
+            width: 360px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card:hover {
+            transform: translateY(-8px);
+            border-color: rgba(56, 189, 248, 0.4);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .project-banner {
+            height: 180px;
+            background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: rgba(56, 189, 248, 0.2);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .project-info {
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .project-info h3 {
+            font-size: 20px;
+            font-weight: 700;
+            color: #ffffff;
+            margin-bottom: 12px;
+        }
+
+        .project-info p {
+            color: #94a3b8;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            flex-grow: 1;
+        }
+
+        .project-link {
+            color: #38bdf8;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: auto;
+            transition: color 0.2s;
+        }
+
+        .project-link:hover {
+            color: #0ea5e9;
+        }
+
+        /* 5. قسم تواصل معي - Contact Section */
+        .contact {
+            padding: 100px 8%;
+            background-color: #0f172a;
+        }
+
+        .contact form {
+            display: flex;
+            flex-direction: column;
+            max-width: 550px;
+            margin: 0 auto;
+            gap: 16px;
+            background-color: #1e293b;
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .contact input, .contact textarea {
+            width: 100%;
+            padding: 14px;
+            background-color: #0b0f19;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+            font-family: inherit;
+            transition: border-color 0.3s;
+        }
+
+        .contact input:focus, .contact textarea:focus {
+            border-color: #38bdf8;
+        }
+
+        .contact textarea {
+            height: 140px;
+            resize: none;
+        }
+
+        .submit-btn {
+            background-color: #38bdf8;
+            color: #0f172a;
+            padding: 14px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .submit-btn:hover {
+            background-color: #0ea5e9;
+        }
+
+        /* 6. الفوتر - Footer */
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-size: 14px;
+            background-color: #0b0f19;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* شاشات الموبايل (Responsive Design نقي) */
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                gap: 15px;
+                padding: 15px 20px;
+            }
+            .nav-links {
+                gap: 20px;
+            }
+            .hero-content h1 {
+                font-size: 32px;
+            }
+            .hero-content p {
+                font-size: 16px;
+            }
+            .btn {
+                padding: 10px 22px;
+                font-size: 14px;
+            }
+            .contact form {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="logo">BASANT.DEV</div>
+        <ul class="nav-links">
+            <li><a href="#">الرئيسية</a></li>
+            <li><a href="#skills">المهارات</a></li>
+            <li><a href="#projects">المشاريع</a></li>
+            <li><a href="#contact">تواصل معي</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <span class="hero-badge">متاحة للمشاريع الحرة والفريلانس</span>
+            <h1>تحويل الأفكار المعقدة إلى واجهات ويب ذكية وجذابة</h1>
+            <p>أنا بسنت، مطورة ومصممة واجهات ويب متخصصة في بناء مواقع سريعة ومتجاوبة بالكامل مع كافة الشاشات، مع خبرة ممتازة في إعادة صياغة وهيكلة تصميمات الـ CV المحترفة لدمجها تقنياً.</p>
+            
+            <div class="social-btns">
+                <a href="https://linkedin.com" target="_blank" class="btn btn-linkedin">
+                    <i class="fab fa-linkedin"></i> LinkedIn
+                </a>
+                <a href="https://github.com" target="_blank" class="btn btn-github">
+                    <i class="fab fa-github"></i> GitHub
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <section class="skills" id="skills">
+        <h2 class="section-title">الأدوات والـ <span>مهارات</span></h2>
+        <div class="skills-container">
+            <div class="skill-card"><i class="fab fa-html5"></i> HTML5</div>
+            <div class="skill-card"><i class="fab fa-css3-alt"></i> CSS3 (Flex & Grid)</div>
+            <div class="skill-card"><i class="fas fa-mobile-alt"></i> Responsive Design</div>
+            <div class="skill-card"><i class="fab fa-js"></i> JavaScript (DOM)</div>
+            <div class="skill-card"><i class="fab fa-java"></i> Java (OOP)</div>
+            <div class="skill-card"><i class="fas fa-file-invoice"></i> Creative CV Design</div>
+        </div>
+    </section>
+
+    <section class="projects" id="projects">
+        <h2 class="section-title">أحدث <span>مشاريعي</span></h2>
+        <div class="projects-container">
+            
+            <div class="project-card">
+                <img src="rest.png" alt="مشروع المطعم" class="project-banner">
+                <div class="project-info">
+                    <h3>موقع لقمة هنية التفاعلي</h3>
+                    <p>موقع ويب عصري لمطعم وجبات سريعة، تم بناؤه بالكامل باستخدام Flexbox متجاوب، ويتضمن فورم حجز وبوب أب ذكي بالجافا سكريبت لتأكيد الطلبات.</p>
+                    <a href="restaurant.html" target="_blank"="project-link">معاينة المشروع الحية <i class="fas fa-arrow-left"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                 <img src="restaurant.png" alt="مشروع متجر الالعاب" class="project-banner">
+                <div class="project-info">
+                    <h3>متجر إلكتروني مع سلة حية</h3>
+                    <p>تطبيق متجر ديناميكي يعرض منتجات متنوعة، ويتيح للمستخدم إضافة السلع لسلة المشتريات وحساب السعر الإجمالي لحظة بلحظة عن طريق الـ JS.</p>
+                    <a href="card.html" target="_blank"="project-link">معاينة المشروع الحية  <i class="fas fa-hourglass-half"></i></a>
+                </div>
+            </div>
+
+            <div class="project-card">
+                 <img src="massag.png" alt="مشروع منظم المهام" class="project-banner">
+                <div class="project-info">
+                    <h3>منظم المهام اليومية (To-Do)</h3>
+                    <p>تطبيق متقدم لإدارة وتنظيم المهام يسمح بالإضافة، الحذف، والتعديل، معتمداً بشكل كامل على الـ DOM Manipulation في جافا سكريبت.</p>
+                    <a href="todo.html" target="_blank"="project-link">معاينة المشروع الحية <i class="fas fa-hourglass-half"></i></a>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+    <section class="contact" id="contact">
+        <h2 class="section-title">ابدأ مشروعك <span>الآن</span></h2>
+        <form onsubmit="event.preventDefault(); alert('تم استلام رسالتك بنجاح! سأقوم بالتواصل معكِ خلال ساعات مناقشة التفاصيل. ✨');">
+            <input type="text" placeholder="الاسم الكريم أو اسم الشركة" required>
+            <input type="email" placeholder="البريد الإلكتروني للتواصل" required>
+            <textarea placeholder="اشرحي لي تفاصيل مشروعكِ أو الفكرة التي تريدين تنفيذها..." required></textarea>
+            <button type="submit" class="submit-btn">إرسال الرسالة</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 تم التطوير الاحترافي بواسطة بسنت. جميع الحقوق محفوظة.</p>
+    </footer>
+
+</body>
+</html>
